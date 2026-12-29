@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <title>LAST ROUND — Road Rage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Last Round home"><span class="brand-mark">LR</span><span>AFTER<span class="brand-dim">HOURS</span><small>COMBAT LEAGUE · SEASON 09</small></span></a>
+      <div class="top-center"><i></i> LOCAL MULTIPLAYER <span>·</span> ARENA 04</div>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="game-stage" aria-label="Last Round game">
+      <div class="stage-topline"><span><b>●</b> LIVE FEED</span><span>REDLINE YARD <i> / </i> NIGHT SHIFT</span><span id="clock">00:00</span></div>
+      <div class="viewports">
+        <section class="player-view" id="view-one">
+          <canvas id="screen-one" aria-label="Player one's view"></canvas>
+          <div class="viewport-vignette"></div><div class="view-tag p1-tag"><b>01</b><span>JUNIOR</span></div>
+          <div class="crosshair"><i></i><i></i><i></i><i></i></div>
+          <div class="screen-flash" id="flash-one"></div>
+          <div class="hit-marker" id="hit-one">✕</div>
+          <div class="mobile-controls" data-player="one">
+            <div class="drive-pad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
+            <button class="fire-button" data-key="f">FIRE</button>
+          </div>
+        </section>
+        <div class="split-seam"><span>VS</span></div>
+        <section class="player-view" id="view-two">
+          <canvas id="screen-two" aria-label="Player two's view"></canvas>
+          <div class="viewport-vignette"></div><div class="view-tag p2-tag"><b>02</b><span>OUTLAW</span></div>
+          <div class="crosshair"><i></i><i></i><i></i><i></i></div>
+          <div class="screen-flash" id="flash-two"></div>
+          <div class="hit-marker" id="hit-two">✕</div>
+          <div class="mobile-controls" data-player="two">
+            <div class="drive-pad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div>
+            <button class="fire-button" data-key="Enter">FIRE</button>
+          </div>
+        </section>
+      </div>
+      <div class="game-overlay" id="overlay">
+        <div class="overlay-card" id="overlay-card">
+          <div class="eyebrow"><span></span> TWO DRIVERS ENTER. ONE WALKS.</div>
+          <h1>LAST<br><em>ROUND</em><sup>®</sup></h1>
+          <p class="overlay-copy">One bullet in the chamber.<br>One more somewhere in the yard.</p>
+          <button id="start-button" class="start-button"><span>START THE ENGINE</span><b>↗</b></button>
+          <div class="start-hint">LOCAL SPLIT-SCREEN <span>·</span> FIRST TO 5 KNOCKOUTS</div>
+        </div>
+      </div>
+      <div class="kill-banner" id="kill-banner"></div>
+      <div class="stage-bottomline"><span><b>◈</b> NO RESPAWNS? <i>PLENTY.</i></span><span>WIND 08 KPH <b>↗</b></span></div>
+    </section>
+
+    <section class="scoreboard">
+      <article class="driver-card driver-one">
+        <div class="driver-avatar avatar-one"><span>01</span><i></i></div>
+        <div class="driver-info"><span class="driver-label">DRIVER ONE <i>·</i> BLUE TEAM</span><strong>JUNIOR<span class="driver-sub">THE INSTIGATOR</span></strong></div>
+        <div class="score-block"><span>KNOCKOUTS</span><strong id="score-one">00</strong></div>
+        <div class="ammo-block"><span>CHAMBER</span><div class="ammo-pip loaded" id="ammo-one"></div><small id="ammo-text-one">LOADED</small></div>
+      </article>
+      <div class="match-center"><span>FIRST TO</span><strong>05</strong><div class="match-line"></div><small id="match-state">ENGINE OFF</small></div>
+      <article class="driver-card driver-two">
+        <div class="ammo-block"><span>CHAMBER</span><div class="ammo-pip loaded" id="ammo-two"></div><small id="ammo-text-two">LOADED</small></div>
+        <div class="score-block"><span>KNOCKOUTS</span><strong id="score-two">00</strong></div>
+        <div class="driver-info"><span class="driver-label">DRIVER TWO <i>·</i> RED TEAM</span><strong>OUTLAW<span class="driver-sub">THE LAST WARNING</span></strong></div>
+        <div class="driver-avatar avatar-two"><span>02</span><i></i></div>
+      </article>
+    </section>
+    <footer class="footer"><span>WASD + F <b>PLAYER 1</b></span><span>ARROWS + ENTER <b>PLAYER 2</b></span><span>FIND THE AMMO. FINISH THE FIGHT.</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
